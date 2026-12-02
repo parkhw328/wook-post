@@ -268,3 +268,13 @@
 - 전체 UI 검증 중 작은 창에서 기존 컬렉션 테스트의 저장 버튼 선택이 두 요소와 일치해 실패했다. 대화상자 내부로 선택 범위를 한정한 뒤 전체 14개를 다시 통과했다.
 - 앱 버전은 `1.1.1`로 유지하고 변경은 `Unreleased`에 기록한다. 이번 작업에서 설치기 재빌드·버전 태그·GitHub 릴리스 게시 및 실제 Windows 확인은 수행하지 않았다.
 - 커밋 메시지: `Support automatic indentation in JSON request bodies`. 반영 대상은 `main`과 `origin/main`이며 실제 커밋 SHA·푸시 결과는 완료 응답에 기록한다.
+
+## 2026-12-02 · 1.2.0 JSON 본문 편집 기능 배포
+
+- 후속 사용자 요청: 변경을 커밋·푸시하고 릴리스한다. REQ-027에 누적했으며 앞선 기능 구현 커밋 `2611fda`가 `origin/main`에 반영돼 있음을 확인했다.
+- 새 기능의 minor 버전 정책에 따라 `package.json`·잠금 파일을 `1.2.0`으로 변경했다. 개발 안내·변경 이력·JSON 편집 화면·[빌드 기록](../docs/builds/v1.2.0-windows.md)을 갱신했다.
+- 1.2.0으로 `npm run check` (TypeScript·Prettier·단위/통합 57개), 프로덕션 빌드 및 Xvfb의 실제 Electron UI 14개를 통과했다.
+- 고정 Docker builder에서 Windows x64 NSIS 설치기를 생성했다. 파일: `release/1.2.0/wPost-1.2.0-x64-Setup.exe`, 118,423,648바이트 (112.94 MiB), SHA-256 `8fd17e5157f496d5176208f2d223c8ebc4582b35a878b77c0aa4355122e9c9d3`.
+- 설치기·내부 앱 아카이브 무결성, 추출한 앱의 x64 PE와 앱·설치기 버전·제작자를 확인했다. ASAR의 번들 9개와 아이콘·고지 8개, Electron 라이선스가 원본과 일치했으며 Chromium 고지도 포함했다. 실제 Windows 설치·업그레이드·제거는 미검증이고 코드 서명은 미적용이다.
+- `npm run release:publish -- --dry-run`으로 `v1.2.0`과 체크섬을 확인했다. 이전 정식 릴리스 `v1.1.1`은 새 파일 업로드·재다운로드 해시 검증·Latest 공개 후 정리할 대상이며 이전 로컬 산출물과 Git 태그는 보존한다.
+- 릴리스 커밋 메시지: `Release wPost 1.2.0 with JSON body indentation`. 배포 기준은 `main`과 `v1.2.0` 태그이며 실제 게시 결과는 완료 후 추가한다.
