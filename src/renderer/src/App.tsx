@@ -43,12 +43,12 @@ import {
   newPair,
   newRequest,
 } from '../../shared/models'
-import { formatJson } from '../../shared/json'
 import { deleteCollection, renameCollection } from '../../shared/collections'
 import { appearanceFontFamily, defaultAppearance, type Appearance } from '../../shared/appearance'
 import { AppearanceSettings } from './AppearanceSettings'
 import { formatBytes, JsonView, Modal, PairEditor } from './components'
 import { FilePicker, UploadEditor } from './UploadEditor'
+import { JsonBodyEditor, type JsonBodyEditorHandle } from './JsonBodyEditor'
 import brandIcon from '../../../build/icon.png'
 import flexokiLicense from '../../../licenses/Flexoki-MIT.txt?raw'
 import fontLicense from '../../../licenses/JetBrainsMono-OFL.txt?raw'
@@ -114,6 +114,7 @@ export function App() {
   const operationRef = useRef(false)
   const workspaceBusy = useRef(false)
   const historyBusy = useRef(false)
+  const jsonBodyEditor = useRef<JsonBodyEditorHandle>(null)
   const current = tabs.find((tab) => tab.draft.id === activeId) ?? tabs[0]
   const draft = current.draft
   const response = current.response?.response
@@ -825,7 +826,7 @@ export function App() {
             </div>
           </div>
           <div
-            className={`request-editor ${section === 'body' && draft.bodyMode === 'multipart' ? 'has-multipart' : ''}`}
+            className={`request-editor ${section === 'body' && draft.bodyMode === 'multipart' ? 'has-multipart' : ''} ${section === 'body' && draft.bodyMode === 'json' ? 'has-json' : ''}`}
           >
             <div className="request-titlebar">
               <div className="request-breadcrumb">
@@ -1007,13 +1008,8 @@ export function App() {
                     {draft.bodyMode === 'json' && (
                       <button
                         className="text-button"
-                        onClick={() => {
-                          try {
-                            updateDraft({ body: formatJson(draft.body) })
-                          } catch {
-                            notify('JSON 형식을 확인하세요. 환경 변수는 전송 시 치환됩니다.', true)
-                          }
-                        }}
+                        title="JSON 정렬 (Ctrl+Shift+F)"
+                        onClick={() => jsonBodyEditor.current?.format()}
                       >
                         JSON 정렬
                       </button>
@@ -1066,16 +1062,20 @@ export function App() {
                         합니다.
                       </p>
                     </>
+                  ) : draft.bodyMode === 'json' ? (
+                    <JsonBodyEditor
+                      key={draft.id}
+                      ref={jsonBodyEditor}
+                      value={draft.body}
+                      onChange={(body) => updateDraft({ body })}
+                      onError={(message) => notify(message, true)}
+                    />
                   ) : (
                     <textarea
                       className="body-editor"
                       aria-label="요청 본문"
                       spellCheck={false}
-                      placeholder={
-                        draft.bodyMode === 'json'
-                          ? '{\n  "message": "Hello, wPost!"\n}'
-                          : '보낼 내용을 입력하세요.'
-                      }
+                      placeholder="보낼 내용을 입력하세요."
                       value={draft.body}
                       onChange={(event) => updateDraft({ body: event.target.value })}
                     />

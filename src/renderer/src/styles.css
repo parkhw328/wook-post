@@ -594,6 +594,23 @@ kbd {
 .request-editor.has-multipart {
   height: 560px;
 }
+.request-editor.has-json {
+  height: 520px;
+  max-height: calc(100vh - 280px);
+}
+.has-json .editor-content {
+  display: flex;
+  flex-direction: column;
+}
+.has-json .body-controls,
+.has-json .editor-note {
+  flex-shrink: 0;
+}
+.has-json .body-editor {
+  flex: 1;
+  min-height: 120px;
+  resize: none;
+}
 .request-breadcrumb {
   display: flex;
   align-items: center;

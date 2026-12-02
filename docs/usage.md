@@ -9,6 +9,7 @@
 - GET, POST, PUT, PATCH, DELETE, HEAD, OPTIONS 및 중복 키를 지원하는 쿼리·헤더 편집.
 - 헤더 이름과 자주 쓰는 값 자동완성 (검색·키보드·마우스 선택).
 - JSON, 텍스트, `application/x-www-form-urlencoded`, 파일을 포함하는 `multipart/form-data`, 바이너리 파일 본문.
+- 요청 JSON의 자동 들여쓰기, Tab / Shift+Tab 조절, 전체 붙여넣기 정렬.
 - Bearer Token / Basic Auth, `{{baseUrl}}` 형태의 환경 변수.
 - 컬렉션에 요청 저장, 여러 탭, 검색, 요청 취소·시간 제한·리다이렉트 설정.
 - 컬렉션 이름 변경·삭제, 삭제할 때 포함된 요청의 보존 여부 선택.
@@ -31,6 +32,18 @@
 ![헤더 자동완성](screenshots/header-autocomplete.png)
 
 ![Content-Type 값 추천](screenshots/header-value-autocomplete.png)
+
+## JSON 본문 작성
+
+**본문 → JSON**에서 Enter로 줄을 바꾸면 객체·배열의 깊이에 맞춰 **2칸씩 들여쓰기**합니다. `{}` 또는 `[]` 사이에서는 안쪽에 입력할 줄을 만들고, 빈 줄에 닫는 괄호를 입력하면 바깥 단계에 맞춥니다. 문자열 안의 괄호나 `{{변수}}`는 JSON 구조로 세지 않습니다.
+
+**Tab / Shift+Tab**으로 들여쓰기를 늘리거나 줄일 수 있으며 여러 줄을 선택해 함께 조절할 수도 있습니다. 기존 본문은 **JSON 정렬** 버튼 또는 **Ctrl+Shift+F**로 정리하세요. 빈 본문에 완성된 JSON을 붙여넣거나 본문 전체를 선택해 붙여넣으면 자동으로 정렬합니다. 부분 붙여넣기나 유효하지 않은 JSON은 자동 정렬하지 않습니다.
+
+큰 정수·소수 표기·중복 키·문자열 값은 그대로 보존합니다. 따옴표 밖의 `{{변수}}`처럼 치환 전에는 JSON이 아닌 본문도 입력을 유지하며, 정렬 버튼을 누르면 형식 확인 안내를 표시합니다. 실제 환경 변수 값은 전송할 때 치환됩니다.
+
+**Ctrl+Z / Ctrl+Y**로 편집을 취소하거나 다시 적용할 수 있습니다. 키보드로 본문 밖으로 이동하려면 **Esc를 누른 뒤 Tab / Shift+Tab**을 누르세요. Text 본문에서는 일반 텍스트 입력과 Tab 이동을 유지합니다.
+
+![요청 JSON 본문 들여쓰기](screenshots/json-body-indentation.png)
 
 ## 파일과 폼 파라미터 보내기
 

@@ -85,9 +85,11 @@ test('rename and delete a collection while preserving requests, clean tabs and h
   const history = (await page.evaluate(() => window.wook.load())).history
   await page.getByRole('button', { name: 'API A 컬렉션 이름 변경', exact: true }).click()
   await page.getByRole('textbox', { name: '저장 이름' }).fill('  ')
-  await expect(page.getByRole('button', { name: '저장', exact: true })).toBeDisabled()
+  await expect(
+    page.getByRole('dialog').getByRole('button', { name: '저장', exact: true }),
+  ).toBeDisabled()
   await page.getByRole('textbox', { name: '저장 이름' }).fill('변경된 API')
-  await page.getByRole('button', { name: '저장', exact: true }).click()
+  await page.getByRole('dialog').getByRole('button', { name: '저장', exact: true }).click()
   await expect(page.getByRole('dialog')).toHaveCount(0)
   const renamed = (await page.evaluate(() => window.wook.load())).workspace
   expect(renamed.collections[0]).toEqual({ ...original.collections[0], name: '변경된 API' })
