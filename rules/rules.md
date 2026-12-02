@@ -276,5 +276,7 @@
 - 1.2.0으로 `npm run check` (TypeScript·Prettier·단위/통합 57개), 프로덕션 빌드 및 Xvfb의 실제 Electron UI 14개를 통과했다.
 - 고정 Docker builder에서 Windows x64 NSIS 설치기를 생성했다. 파일: `release/1.2.0/wPost-1.2.0-x64-Setup.exe`, 118,423,648바이트 (112.94 MiB), SHA-256 `8fd17e5157f496d5176208f2d223c8ebc4582b35a878b77c0aa4355122e9c9d3`.
 - 설치기·내부 앱 아카이브 무결성, 추출한 앱의 x64 PE와 앱·설치기 버전·제작자를 확인했다. ASAR의 번들 9개와 아이콘·고지 8개, Electron 라이선스가 원본과 일치했으며 Chromium 고지도 포함했다. 실제 Windows 설치·업그레이드·제거는 미검증이고 코드 서명은 미적용이다.
-- `npm run release:publish -- --dry-run`으로 `v1.2.0`과 체크섬을 확인했다. 이전 정식 릴리스 `v1.1.1`은 새 파일 업로드·재다운로드 해시 검증·Latest 공개 후 정리할 대상이며 이전 로컬 산출물과 Git 태그는 보존한다.
-- 릴리스 커밋 메시지: `Release wPost 1.2.0 with JSON body indentation`. 배포 기준은 `main`과 `v1.2.0` 태그이며 실제 게시 결과는 완료 후 추가한다.
+- `npm run release:publish -- --dry-run`으로 `v1.2.0`과 체크섬, 이전 정식 릴리스 `v1.1.1` 정리 대상을 확인했다.
+- 릴리스 커밋 `39c2155` (`Release wPost 1.2.0 with JSON body indentation`)와 `v1.2.0` 태그를 `origin`에 함께 푸시하고 원격 SHA 일치를 확인했다.
+- `npm run release:publish`로 설치 파일·체크섬 업로드, 재다운로드 해시 검증, Latest 공개를 완료했다. 게시 시각은 2026-12-02 16:05:13 KST이며 [GitHub 릴리스](https://github.com/parkhw328/wook-post/releases/tag/v1.2.0)에서 제공한다. 공개 정식 릴리스는 `v1.2.0` 한 개이며 첨부 파일 2개의 업로드 상태, 설치 파일 크기·GitHub SHA-256 일치를 확인했다.
+- 이전 `v1.1.1` 릴리스·첨부 파일은 새 릴리스 검증 후 정리했다. 기존 원격 태그와 로컬 설치기는 보존했으며 `release/1.1.1/`의 체크섬 일치도 확인했다. 게시 완료 기록만 후속 문서 커밋으로 반영하고 배포 태그는 이동하지 않는다.

@@ -12,6 +12,7 @@
 - 새 작업·컨텍스트 복구 시 `rules/rules.md`와 `rules/requirements.md`를 먼저 읽고 갱신하도록 `AGENTS.md`와 개발·배포 안내에 명시.
 - 초기 상태로 남아 있던 저장소 지침을 현재 구조·도구·테스트·main 운영 방식으로 갱신.
 - 검증: 타입·포맷·단위/통합 57개와 Electron UI 14개, Windows x64 NSIS 빌드·아카이브·번들·버전·체크섬 확인 완료. [1.2.0 빌드 기록](docs/builds/v1.2.0-windows.md). 실제 Windows 설치·업그레이드·제거는 미검증이며 코드 서명은 미적용.
+- [GitHub Releases v1.2.0](https://github.com/parkhw328/wook-post/releases/tag/v1.2.0)에 Windows 설치기·체크섬을 게시하고 재다운로드 해시와 Latest를 확인. 이전 정식 릴리스는 정리하고 로컬 산출물·Git 태그는 보존.
 
 ## 1.1.1 · 2026-10-28
 
